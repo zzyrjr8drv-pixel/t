@@ -286,7 +286,7 @@ function renderQuiz(){
 function calculateResult(){
  const scores={Performer:0,Independent:0,Judge:0,Protector:0};
  quizAnswers.forEach(a=>{if(a!==null)scores[answerTypes[a]]++});
- let winner="Performer";for(const k of ["Performer","Independent","Judge","Protector"]){if(scores[k]>scores[winner])winner=k}
+ const highest=Math.max(...Object.values(scores));const tied=Object.keys(scores).filter(k=>scores[k]===highest);const winner=tied[Math.floor(Math.random()*tied.length)];
  const result=archetypes[winner];
  $("#resultArch").textContent=winner==="Independent"?"The Independent":"The "+winner;
  $("#resultCharacter").textContent=result.character;
