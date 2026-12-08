@@ -1,25 +1,26 @@
-# Furina: Behind the Curtain — Project Showcase
+# FURINA: BEHIND THE CURTAIN
+### Every Performance Has a Secret.
 
-The main site introduces the Vibe Coding Gallery midterm proposal. It presents the concept, Fontaine setting, Furina's public and private identities, the central theme, five-act visitor journey, proposed interactions, visual direction, and staged development plan.
+An interactive fantasy storytelling website inspired by Genshin Impact, Fontaine and Furina de Fontaine.
 
-## Main project introduction
+## The five-act visitor journey
+
+1. **The Stage** — enter Fontaine and its theatrical world.
+2. **The Role** — explore Furina's public identity and private reality through interactive character cards.
+3. **The Trial** — make choices in three original dilemmas and read each outcome and reflection.
+4. **Behind the Mask** — reveal the emotional meaning behind the performance through a visual transition.
+5. **Who Are You?** — answer six questions and discover one of four character archetypes: The Performer (Furina), The Judge (Neuvillette), The Protector (Navia), or The Independent (Clorinde).
+
+The website ends with a final reflection and a restart option. The quiz is for entertainment and reflection, not psychological assessment. The decision scenarios are creative interpretations inspired by Furina's themes, not reproductions of original game events.
+
+## Run locally
+
+Open `index.html` in a modern browser. The site uses HTML, CSS and vanilla JavaScript. Google Fonts are loaded remotely when internet access is available; system fonts are used as fallbacks.
+
+## Live website
 
 https://zzyrjr8drv-pixel.github.io/t/
 
-## Companion 3D game
+## Separate companion project
 
-The 3D game is maintained in a separate GitHub repository and is not part of this website.
-
-## Proposal outline reflected in the site
-
-- Project overview and objectives
-- Genshin Impact, Fontaine and Furina
-- Public identity versus private reality
-- The central question: Who are we behind the mask?
-- Five acts: The Stage, The Role, The Trial, Behind the Mask, Who Are You?
-- Three decision scenarios
-- Reveal interaction and personality quiz concept
-- Visual progression and website features
-- Vibe Coding development strategy and feature priorities
-
-The project is an AI-assisted Vibe Coding Gallery midterm concept inspired by Genshin Impact. The personality quiz is intended for entertainment and reflection, not psychological assessment.
+The Fontaine 3D game is maintained in a different repository and is not included in this website.
