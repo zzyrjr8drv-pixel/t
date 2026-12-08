@@ -3,428 +3,317 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071d2b">
-<meta name="description" content="Furina: Behind the Curtain — an interactive fantasy storytelling project inspired by Fontaine and Furina from Genshin Impact.">
-<title>Furina: Behind the Curtain — Project Showcase</title>
+<meta name="theme-color" content="#071b2c">
+<meta name="description" content="Furina: Behind the Curtain — an interactive fantasy storytelling experience about identity, responsibility, loneliness and freedom.">
+<title>FURINA: BEHIND THE CURTAIN — Every Performance Has a Secret</title>
 <style>
-:root{
-  --ink:#102b3a;--deep:#071d2b;--deep2:#0d3446;--blue:#286b80;--aqua:#8bcbd1;
-  --ice:#e8f1ee;--paper:#f5f0e5;--paper2:#ece5d7;--gold:#c9a96b;--gold2:#e1c98e;
-  --muted:#6d7a78;--line:rgba(16,43,58,.15);--serif:Georgia,"Times New Roman",serif;
-  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-::selection{background:var(--gold2);color:var(--deep)}
-.site-header{position:sticky;top:0;z-index:50;background:rgba(7,29,43,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(225,201,142,.2);color:var(--ice)}
-.nav-wrap{max-width:1240px;margin:auto;padding:0 26px;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:italic 20px var(--serif)}
-.brand-name{font:italic 16px var(--serif);letter-spacing:.04em}
-.brand-sub{font-size:9px;letter-spacing:.2em;color:#9eb9bd;text-transform:uppercase;margin-top:2px}
-.nav-links{display:flex;align-items:center;gap:22px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c1d4d2}
-.nav-links a{padding:9px 0;transition:color .2s}
-.nav-links a:hover{color:var(--gold2)}
-.nav-cta{border:1px solid rgba(225,201,142,.7);padding:10px 14px!important;color:var(--gold2)!important}
-.menu-btn{display:none;background:none;border:1px solid rgba(225,201,142,.5);color:var(--gold2);padding:8px 11px}
-.hero{min-height:670px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 70% 44%,rgba(62,139,158,.45),transparent 34%),linear-gradient(118deg,#061825 0%,#0c3448 56%,#123e50 100%);color:var(--ice);display:flex;align-items:center}
-.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(255,255,255,.025) 79px 80px);opacity:.6}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,17,26,.48),transparent 76%),linear-gradient(0deg,rgba(3,17,25,.48),transparent 45%)}
-.hero-inner{width:min(1240px,100%);margin:auto;padding:92px 28px 116px;position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:36px}
-.eyebrow{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:700}
-.hero h1{font:normal clamp(54px,7.4vw,102px)/.92 var(--serif);letter-spacing:-.045em;margin:25px 0 16px;max-width:760px}
-.hero h1 em{display:block;color:var(--aqua);font-weight:normal}
-.hero-tag{font:italic clamp(18px,2vw,25px) var(--serif);color:#e5d7b5;margin:22px 0}
-.hero-copy{max-width:570px;color:#c2d7d8;font-size:14px;line-height:1.9}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border:1px solid var(--gold);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;transition:.25s}
-.btn-primary{background:var(--gold2);color:var(--deep)}
-.btn-primary:hover{background:#f2e4bc;transform:translateY(-2px)}
-.btn-outline{color:var(--gold2);background:transparent}
-.btn-outline:hover{background:rgba(225,201,142,.12)}
-.hero-art{min-height:420px;position:relative;display:grid;place-items:center}
-.stage-arch{width:min(390px,90%);aspect-ratio:.82;border:1px solid rgba(225,201,142,.7);border-radius:190px 190px 8px 8px;position:relative;padding:17px;box-shadow:0 0 0 10px rgba(225,201,142,.04),0 35px 90px rgba(0,0,0,.25)}
-.stage-inner{height:100%;border-radius:180px 180px 4px 4px;background:radial-gradient(ellipse at 50% 32%,rgba(169,224,226,.64),transparent 33%),linear-gradient(180deg,#397e8e 0%,#16485a 58%,#09293a 100%);position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center}
-.stage-inner:before,.stage-inner:after{content:"";position:absolute;top:0;bottom:0;width:24%;background:linear-gradient(90deg,#541f39,#8d3c50 42%,#391c34);box-shadow:inset -12px 0 18px rgba(0,0,0,.24)}
-.stage-inner:before{left:0;clip-path:polygon(0 0,100% 0,76% 14%,100% 29%,72% 46%,100% 62%,76% 81%,100% 100%,0 100%)}
-.stage-inner:after{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,76% 14%,100% 29%,72% 46%,100% 62%,76% 81%,100% 100%,0 100%)}
-.stage-moon{position:absolute;width:128px;height:128px;top:16%;border-radius:50%;background:radial-gradient(circle at 38% 35%,#e8f4e7,#a4d8d7 52%,rgba(120,189,196,.1) 72%);box-shadow:0 0 55px rgba(166,226,228,.42)}
-.stage-water{position:absolute;bottom:0;left:0;right:0;height:24%;background:repeating-linear-gradient(0deg,rgba(151,218,218,.2) 0 1px,transparent 2px 13px);transform:skewY(-5deg)}
-.stage-caption{position:absolute;bottom:33px;z-index:3;text-align:center;color:#f3e7cc;font:italic 23px var(--serif);letter-spacing:.04em;text-shadow:0 2px 18px #03131c}
-.stage-caption small{display:block;font:9px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#e0cf9d;margin-top:9px}
-.hero-orbit{position:absolute;border:1px solid rgba(225,201,142,.23);border-radius:50%;width:490px;height:490px}
-.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(225,201,142,.17);border-radius:50%;inset:32px}
-.hero-orbit:after{inset:72px}
-.hero-note{position:absolute;right:-7px;bottom:34px;writing-mode:vertical-rl;font-size:9px;letter-spacing:.3em;color:#afc9c8;text-transform:uppercase}
-.hero-foot{position:absolute;z-index:3;bottom:0;left:0;right:0;border-top:1px solid rgba(225,201,142,.18);display:flex;justify-content:space-between;gap:20px;padding:17px max(28px,calc((100% - 1184px)/2));color:#a6c0c1;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-section{padding:100px 26px}
-.container{max-width:1160px;margin:auto}
-.section-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#9a7b45;font-weight:700}
-.section-title{font:normal clamp(38px,5vw,60px)/1.05 var(--serif);letter-spacing:-.035em;margin:13px 0 18px;color:var(--deep)}
-.section-lead{font-size:15px;line-height:1.9;color:#5d6b6a;max-width:720px}
-.overview{background:var(--paper)}
-.overview-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:start}
-.overview-copy p{max-width:700px;font-size:15px;line-height:2;color:#506260}
-.project-facts{border-top:1px solid var(--line);margin-top:30px}
-.fact-row{display:grid;grid-template-columns:145px 1fr;padding:14px 0;border-bottom:1px solid var(--line);gap:20px;font-size:12px}
-.fact-row span:first-child{color:#8d774e;text-transform:uppercase;letter-spacing:.12em;font-size:9px;font-weight:700}
-.fact-row strong{font-weight:600;color:var(--deep)}
-.pullquote{padding:34px;background:var(--deep);color:var(--ice);position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
-.pullquote:before{content:"“";font:110px/.7 var(--serif);color:var(--gold);opacity:.85}
-.pullquote p{font:italic 27px/1.3 var(--serif);margin:18px 0}
-.pullquote small{font-size:9px;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
-.world{background:#e9e3d6;position:relative;overflow:hidden}
-.world:after{content:"FONTAINE";position:absolute;right:-20px;bottom:-80px;font:italic clamp(90px,18vw,220px) var(--serif);color:rgba(16,43,58,.035);pointer-events:none}
-.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px;position:relative;z-index:1}
-.world-card{background:rgba(255,255,255,.5);border:1px solid rgba(16,43,58,.11);padding:24px;min-height:190px}
-.world-icon{font:30px var(--serif);color:#9c7a42}
-.world-card h3{font:italic 21px var(--serif);margin:17px 0 8px}
-.world-card p{font-size:12px;line-height:1.8;color:#65716f;margin:0}
-.character{background:var(--deep);color:var(--ice)}
-.character .section-title{color:var(--ice)}
-.character .section-lead{color:#adc4c6}
-.dual-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:42px}
-.identity-card{border:1px solid rgba(225,201,142,.25);padding:30px;min-height:330px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(51,112,127,.35),rgba(12,43,58,.85))}
-.identity-card.private{background:linear-gradient(145deg,rgba(14,33,49,.96),rgba(6,19,31,.98))}
-.identity-card:after{content:attr(data-mark);position:absolute;right:18px;bottom:-35px;font:150px var(--serif);color:rgba(225,201,142,.07)}
-.identity-top{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
-.identity-card h3{font:normal 36px var(--serif);margin:24px 0 12px;color:#f1e8d3}
-.identity-card p{font-size:13px;line-height:1.9;color:#b9cdcd;max-width:440px}
-.identity-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.identity-tags span{font-size:9px;letter-spacing:.08em;border:1px solid rgba(225,201,142,.33);padding:7px 9px;color:#e0d3b4}
-.identity-toggle{display:flex;gap:8px;margin-top:28px}
-.identity-toggle button{background:transparent;border:1px solid rgba(225,201,142,.4);color:#c7d8d6;padding:10px 14px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.identity-toggle button[aria-pressed="true"]{background:var(--gold2);border-color:var(--gold2);color:var(--deep)}
-.identity-detail{margin-top:18px;padding:16px 18px;border-left:2px solid var(--gold);background:rgba(255,255,255,.045);font:italic 17px/1.6 var(--serif);color:#e9e1cc;min-height:84px}
-.themes{background:#f7f3e9}
-.theme-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
-.theme-questions{border-top:1px solid var(--line)}
-.theme-question{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:34px 1fr;gap:16px;font:italic 19px/1.45 var(--serif)}
-.theme-question b{font:10px var(--sans);color:#a28651;padding-top:5px}
-.acts{background:#0b2d3e;color:var(--ice);position:relative;overflow:hidden}
-.acts .section-title{color:var(--ice)}
-.acts .section-lead{color:#b7cbca}
-.acts:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(225,201,142,.1);border-radius:50%;right:-210px;top:130px;box-shadow:0 0 0 55px rgba(225,201,142,.025),0 0 0 110px rgba(225,201,142,.02)}
-.act-list{margin-top:50px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative;z-index:1}
-.act-card{border-top:1px solid rgba(225,201,142,.5);padding:22px 16px 20px;background:linear-gradient(180deg,rgba(255,255,255,.055),transparent);min-height:300px}
-.act-num{font:italic 34px var(--serif);color:var(--gold2)}
-.act-card h3{font:italic 22px var(--serif);margin:13px 0 12px;color:#f1e9d7}
-.act-card p{font-size:11px;line-height:1.8;color:#b2c7c7}
-.act-card small{display:block;margin-top:18px;color:var(--gold2);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
-.scenarios{background:#e9e3d6}
-.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
-.scenario{background:#f8f5ed;border:1px solid rgba(16,43,58,.13);padding:27px;min-height:290px}
-.scenario-number{font:italic 13px var(--serif);color:#9a7a43}
-.scenario h3{font:italic 25px var(--serif);margin:17px 0 12px}
-.scenario p{font-size:12px;line-height:1.85;color:#687573}
-.scenario .dilemma{border-top:1px solid var(--line);margin-top:21px;padding-top:15px;font:italic 15px/1.5 var(--serif);color:#234655}
-.visual-journey{background:#f7f3e9}
-.visual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
-.visual-card{min-height:250px;padding:28px;position:relative;overflow:hidden}
-.visual-card:nth-child(1){background:linear-gradient(145deg,#d5e8e6,#8fb9c1);color:#173b4a}
-.visual-card:nth-child(2){background:linear-gradient(145deg,#172839,#071621);color:#e0e8e3}
-.visual-card:nth-child(3){background:linear-gradient(145deg,#dce8df,#f3f0e4);color:#274b4e}
-.visual-index{font:italic 42px var(--serif);opacity:.55}
-.visual-card h3{font:italic 26px var(--serif);margin:38px 0 8px}
-.visual-card p{font-size:12px;line-height:1.8;max-width:270px;opacity:.8}
-.feature-band{background:var(--deep);color:var(--ice)}
-.feature-band .section-title{color:var(--ice)}
-.feature-band .section-lead{color:#afc6c6}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:1px solid rgba(225,201,142,.25);border-left:1px solid rgba(225,201,142,.25)}
-.feature{padding:24px;border-right:1px solid rgba(225,201,142,.25);border-bottom:1px solid rgba(225,201,142,.25);min-height:178px}
-.feature .n{font:italic 27px var(--serif);color:var(--gold2)}
-.feature h3{font:italic 20px var(--serif);margin:13px 0 7px}
-.feature p{font-size:11px;line-height:1.8;color:#adc2c1;margin:0}
-.quiz-note{font-size:11px;color:#d1c5a8;margin-top:28px;border-left:2px solid var(--gold);padding:12px 16px;background:rgba(255,255,255,.04)}
-.development{background:var(--paper)}
-.dev-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:42px}
-.dev-step{padding-top:18px;border-top:2px solid var(--gold);min-height:170px}
-.dev-step span{font:italic 27px var(--serif);color:#9e7d45}
-.dev-step h3{font:italic 18px var(--serif);margin:12px 0 8px}
-.dev-step p{font-size:11px;line-height:1.8;color:#6c7975}
-.priority-box{margin-top:38px;background:#eee7d9;padding:27px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.priority-box h3{font:italic 22px var(--serif);margin:0 0 10px}
-.priority-box p{font-size:12px;line-height:1.8;color:#66736f;margin:0}
-.final{background:radial-gradient(ellipse at 50% 0%,#1a4c5d,#071d2b 70%);color:var(--ice);text-align:center;padding:115px 26px 90px;position:relative;overflow:hidden}
-.final:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(225,201,142,.15);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 55px rgba(225,201,142,.025),0 0 0 110px rgba(225,201,142,.02)}
-.final .container{position:relative;z-index:1}
-.final h2{font:normal clamp(42px,7vw,78px)/1.05 var(--serif);max-width:900px;margin:20px auto}
-.final p{max-width:640px;margin:20px auto 30px;color:#b8cccc;font-size:14px;line-height:1.9}
-.final-question{font:italic clamp(21px,3vw,30px) var(--serif);color:var(--gold2);margin-top:32px}
-.companion{background:#e9e3d6;padding:35px 26px}
-.companion-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:24px}
-.companion p{color:#66736f;font-size:12px;margin:5px 0 0}
-.companion h3{font:italic 23px var(--serif);margin:0}
-.companion a{white-space:nowrap}
-footer{background:#061722;color:#8fa9ab;padding:28px 26px}
-.footer-inner{max-width:1160px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:10px;letter-spacing:.08em}
-.footer-title{font:italic 16px var(--serif);color:#e1d3b2}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .75s ease,transform .75s ease}
-.reveal.visible{opacity:1;transform:none}
-@media(max-width:920px){
- .nav-links{gap:12px;font-size:9px}.hero-inner{grid-template-columns:1fr .8fr}.stage-arch{width:300px}.act-list{grid-template-columns:repeat(3,1fr)}.act-card{min-height:240px}
-}
-@media(max-width:700px){
- .nav-wrap{min-height:66px;padding:0 18px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:#071d2b;padding:16px 22px 22px;flex-direction:column;align-items:stretch;gap:3px;border-bottom:1px solid rgba(225,201,142,.2)}.nav-links.open{display:flex}.nav-links a{padding:11px 4px}
- .hero{min-height:auto}.hero-inner{grid-template-columns:1fr;padding:76px 22px 92px;gap:12px}.hero h1{font-size:clamp(54px,14vw,82px)}.hero-art{min-height:330px;margin-top:8px}.stage-arch{width:250px}.hero-orbit{width:330px;height:330px}.hero-note{right:8px}.hero-foot{padding:13px 20px;font-size:8px}
- section{padding:72px 21px}.overview-grid,.theme-layout{grid-template-columns:1fr;gap:35px}.pullquote{min-height:250px}.world-grid,.scenario-grid,.visual-grid{grid-template-columns:1fr}.world-card{min-height:150px}.dual-cards{grid-template-columns:1fr}.identity-card{min-height:280px}.act-list{grid-template-columns:1fr 1fr}.act-card{min-height:230px}.features{grid-template-columns:1fr 1fr}.feature{min-height:160px;padding:18px}.dev-steps{grid-template-columns:1fr 1fr;gap:22px}.priority-box{grid-template-columns:1fr;gap:20px}.companion-inner{align-items:flex-start;flex-direction:column}.companion a{white-space:normal}.final{padding:88px 21px 76px}
-}
-@media(max-width:420px){.act-list{grid-template-columns:1fr}.act-card{min-height:0}.features{grid-template-columns:1fr}.fact-row{grid-template-columns:105px 1fr}.hero-foot span:last-child{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--night:#071b2c;--deep:#0b2a40;--blue:#16506a;--blue2:#267b91;--ice:#b9e0e4;--pale:#eaf6f4;--gold:#d9bd7d;--ink:#102c3b;--muted:#58707a;--paper:#f2f7f4;--line:rgba(18,57,72,.16);--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--shadow:0 24px 70px rgba(1,18,30,.18)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:#f5fbf8;font-family:var(--sans);font-size:15px;line-height:1.65;overflow-x:hidden}button{font:inherit}button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E")}
+a{color:inherit}.serif{font-family:var(--serif)}.eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700}.smallcaps{letter-spacing:.17em;text-transform:uppercase;font-size:10px;font-weight:700}.muted{color:var(--muted)}.gold{color:var(--gold)}.shell{min-height:100vh;position:relative;isolation:isolate}.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 75% 5%,rgba(56,130,150,.22),transparent 34%),linear-gradient(145deg,#071b2c,#0c3045 65%,#081d2c)}.ambient:before,.ambient:after{content:"";position:absolute;border:1px solid rgba(184,222,224,.12);border-radius:50%;width:68vw;height:68vw;max-width:900px;max-height:900px;left:50%;top:15%;transform:translateX(-50%);box-shadow:0 0 0 34px rgba(184,222,224,.025),0 0 0 90px rgba(184,222,224,.02)}.ambient:after{width:42vw;height:42vw;top:28%;box-shadow:0 0 0 18px rgba(184,222,224,.025)}.waterline{position:fixed;bottom:-6vh;left:-10vw;width:120vw;height:26vh;border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(95,175,186,.07),rgba(27,104,128,.18));filter:blur(14px);z-index:-1;pointer-events:none}
+.topbar{height:72px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(228,246,244,.13);position:relative;z-index:10;background:rgba(5,23,36,.45);backdrop-filter:blur(14px)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brandmark{width:31px;height:31px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:20px}.brandname{font-family:var(--serif);font-size:16px;letter-spacing:.12em}.brandname small{display:block;font:8px var(--sans);letter-spacing:.2em;color:#9cb9bf;margin-top:-2px}.topright{display:flex;align-items:center;gap:18px}.sound-btn,.menu-btn{background:none;border:1px solid rgba(226,242,239,.28);color:#e6f2ef;padding:8px 12px;border-radius:99px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.sound-btn:hover,.menu-btn:hover{border-color:var(--gold);color:var(--gold)}.progress-wrap{display:flex;align-items:center;gap:12px;min-width:170px}.progress-label{font-size:9px;letter-spacing:.14em;color:#a9c3c7;white-space:nowrap}.progress-track{height:2px;background:#ffffff27;flex:1;min-width:65px}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .5s ease}
+.stage-nav{position:fixed;top:50%;left:clamp(14px,2.5vw,34px);transform:translateY(-50%);z-index:8;display:grid;gap:16px}.stage-dot{width:22px;height:22px;border:1px solid rgba(211,237,234,.25);border-radius:50%;display:grid;place-items:center;color:#89aeb4;font-size:8px;background:#0a2637;cursor:pointer;transition:.25s;position:relative}.stage-dot:after{content:attr(data-name);position:absolute;left:32px;white-space:nowrap;opacity:0;pointer-events:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);transition:.2s}.stage-dot:hover:after{opacity:1}.stage-dot.active{background:var(--gold);border-color:var(--gold);color:#132d3a;box-shadow:0 0 0 5px rgba(217,189,125,.12)}.stage-dot.done{border-color:var(--gold);color:var(--gold)}
+main{max-width:1240px;margin:auto;padding:0 clamp(22px,8vw,116px) 64px  clamp(48px,10vw,140px)}.act{display:none;min-height:calc(100vh - 72px);padding:clamp(45px,8vh,90px) 0 70px;animation:arrive .65s ease both}.act.active{display:block}@keyframes arrive{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}.act-head{max-width:820px;margin:0 auto 44px;text-align:center}.act-head h2{font:500 clamp(36px,6vw,66px)/.98 var(--serif);letter-spacing:.01em;margin:13px 0 16px}.act-head p{max-width:630px;margin:auto;color:#b9d0d1;font-size:14px}.rule{width:74px;height:1px;background:var(--gold);margin:23px auto;position:relative}.rule:after{content:"✧";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--night);padding:0 10px;color:var(--gold);font-size:13px}
+.hero{min-height:calc(100vh - 72px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:28px;padding-top:30px}.hero-copy{position:relative;z-index:2}.hero h1{font:500 clamp(60px,9.5vw,126px)/.77 var(--serif);letter-spacing:-.035em;margin:24px 0 28px}.hero h1 span{display:block;color:var(--ice);font-size:.72em;font-style:italic;margin:14px 0 0 12px}.hero-tagline{font:italic 23px var(--serif);color:var(--gold);margin:0 0 18px}.hero-intro{max-width:500px;color:#bed0d2;font-size:14px;line-height:1.9}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid var(--gold);background:var(--gold);color:#122e3b;padding:13px 21px;letter-spacing:.12em;text-transform:uppercase;font-size:10px;font-weight:700;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:12px}.btn:hover{background:#f0dba7;border-color:#f0dba7;transform:translateY(-2px);box-shadow:0 10px 25px #0003}.btn.ghost{background:transparent;color:#e8f3f0;border-color:rgba(228,243,240,.4)}.btn.ghost:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}.btn.dark{background:var(--deep);color:#eff9f6;border-color:var(--deep)}.btn.dark:hover{background:var(--blue)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}.hero-art{min-height:520px;position:relative;display:grid;place-items:center}.theatre-ring{width:min(38vw,470px);height:min(38vw,470px);min-width:300px;min-height:300px;border:1px solid rgba(219,196,139,.65);border-radius:50%;position:relative;display:grid;place-items:center;box-shadow:inset 0 0 75px rgba(115,193,201,.08),0 0 100px rgba(77,160,172,.13)}.theatre-ring:before,.theatre-ring:after{content:"";position:absolute;inset:17px;border:1px solid rgba(197,228,225,.3);border-radius:50%}.theatre-ring:after{inset:-18px;border-style:dashed;border-color:rgba(217,189,125,.35);animation:rotate 70s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}.stage-arch{width:68%;height:76%;border:1px solid rgba(223,198,143,.55);border-bottom:0;border-radius:48% 48% 0 0;position:absolute;bottom:0;background:linear-gradient(180deg,rgba(96,166,174,.11),rgba(7,27,44,.1));overflow:hidden}.stage-arch:before{content:"";position:absolute;inset:8% 10% 0;border:1px solid rgba(220,234,222,.28);border-bottom:0;border-radius:48% 48% 0 0}.stage-curtain{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(31,103,128,.0) 0 10%,rgba(115,180,190,.08) 11% 12%,transparent 14% 19%);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}.stage-light{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:70%;height:65%;background:radial-gradient(ellipse at bottom,rgba(218,194,137,.24),transparent 65%);filter:blur(12px)}.stage-emblem{position:relative;z-index:1;font:italic 130px/.8 var(--serif);color:rgba(213,237,230,.8);text-shadow:0 0 35px rgba(135,205,207,.25)}.orbit{position:absolute;color:var(--gold);font-size:18px}.orbit.o1{top:17%;right:19%}.orbit.o2{bottom:21%;left:13%}.orbit.o3{top:38%;left:6%;font-size:10px}.orbit.o4{bottom:8%;right:30%;font-size:11px}.hero-caption{position:absolute;bottom:5%;right:0;color:#a8c7c8;font-size:9px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+.intro-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(210,235,229,.17);border:1px solid rgba(210,235,229,.17);margin:26px 0 10px}.intro-strip div{background:rgba(5,25,39,.8);padding:18px 20px}.intro-strip b{display:block;font:21px var(--serif);color:var(--gold);font-weight:500}.intro-strip span{font-size:10px;color:#aac3c5;letter-spacing:.08em;text-transform:uppercase}
+.paper{background:var(--paper);color:var(--ink);padding:clamp(24px,4vw,46px);box-shadow:var(--shadow);position:relative}.paper:before{content:"";position:absolute;inset:10px;border:1px solid rgba(22,73,86,.12);pointer-events:none}.paper h3{font:500 30px/1.05 var(--serif);margin:0 0 11px}.paper p{font-size:13px;color:#47626b;line-height:1.85}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}.feature-card{border:1px solid rgba(213,237,232,.17);background:rgba(255,255,255,.035);padding:20px;min-height:155px}.feature-card .num{font:italic 30px var(--serif);color:var(--gold)}.feature-card h3{font:23px var(--serif);margin:5px 0}.feature-card p{font-size:11px;color:#a9c4c7;margin:0}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.role-card{min-height:360px;text-align:left;position:relative;padding:31px;border:1px solid rgba(205,229,224,.26);background:linear-gradient(145deg,rgba(24,88,110,.7),rgba(8,32,49,.84));color:#f5faf8;cursor:pointer;overflow:hidden;transition:.3s}.role-card:before{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(226,205,153,.27);border-radius:50%;right:-80px;top:-90px;box-shadow:0 0 0 20px rgba(226,205,153,.035),0 0 0 50px rgba(226,205,153,.025)}.role-card.person{background:linear-gradient(145deg,rgba(15,43,61,.95),rgba(3,17,29,.98))}.role-card:hover,.role-card.selected{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 15px 40px rgba(0,0,0,.2)}.role-card .type{font-size:10px;letter-spacing:.2em;color:var(--gold)}.role-card h3{font:500 44px var(--serif);margin:23px 0 5px}.role-card .subtitle{font:italic 17px var(--serif);color:#aacdd0}.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:25px;max-width:330px}.traits span{padding:5px 9px;border:1px solid rgba(222,240,234,.2);border-radius:99px;font-size:9px;letter-spacing:.07em;color:#c1d5d3}.role-reveal{display:none;margin-top:18px;padding:20px 22px;border-left:2px solid var(--gold);background:rgba(255,255,255,.055);color:#d9e9e4;font:italic 20px/1.55 var(--serif);animation:arrive .4s ease}.role-reveal.show{display:block}.hint{text-align:center;color:#91b0b5;font-size:10px;letter-spacing:.09em;margin:18px 0}
+.scenario-shell{max-width:850px;margin:auto}.scenario-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.scenario-count{font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}.scenario-track{display:flex;gap:5px}.scenario-track span{width:25px;height:2px;background:#ffffff2b}.scenario-track span.active{background:var(--gold)}.scenario-card{background:linear-gradient(145deg,#f5f8f4,#e3efeb);color:var(--ink);padding:clamp(24px,4vw,42px);box-shadow:var(--shadow);position:relative}.scenario-card .eyebrow{color:#997a3f}.scenario-card h3{font:500 clamp(32px,5vw,48px)/1 var(--serif);margin:10px 0}.scenario-card .situation{font:italic 20px/1.5 var(--serif);color:#2f5966;margin:18px 0 26px}.choices{display:grid;gap:10px}.choice{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:15px 17px;text-align:left;border:1px solid rgba(18,61,77,.2);background:#fff;color:var(--ink);cursor:pointer;transition:.2s}.choice:hover{border-color:#a98b50;transform:translateX(3px)}.choice .letter{font:italic 26px var(--serif);color:#a18149}.choice b{display:block;font:600 13px var(--sans);margin-bottom:3px}.choice small{display:block;color:#627982;font-size:11px;line-height:1.55}.outcome{display:none;margin-top:18px;padding:22px;background:#dcebe6;border-left:3px solid #a7894c;animation:arrive .4s ease}.outcome.show{display:block}.outcome h4{font:italic 25px var(--serif);margin:0 0 8px}.outcome p{font-size:13px;line-height:1.8;color:#385963;margin:7px 0}.outcome .reflect{font:italic 19px/1.45 var(--serif);color:#173d4a;margin-top:13px}
+.reveal-scene{position:relative;overflow:hidden;padding:clamp(30px,6vw,70px);min-height:470px;border:1px solid rgba(217,189,125,.4);background:radial-gradient(ellipse at 50% 0%,rgba(95,169,181,.25),transparent 55%),linear-gradient(180deg,#154961,#071b2c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background 1.5s ease,border-color 1.5s ease}.reveal-scene:before,.reveal-scene:after{content:"";position:absolute;inset:20px;border:1px solid rgba(217,189,125,.25);pointer-events:none;transition:opacity 1s}.reveal-scene:after{inset:32px;border-color:rgba(194,224,222,.13)}.reveal-scene h3{font:italic clamp(34px,5.5vw,62px)/1.06 var(--serif);max-width:760px;margin:0 auto 18px;position:relative;z-index:1}.reveal-scene p{color:#bfd5d2;max-width:650px;position:relative;z-index:1}.reveal-copy{display:none;max-width:700px;margin:25px auto 0;position:relative;z-index:1}.reveal-copy p{font:italic clamp(19px,2.3vw,26px)/1.5 var(--serif);color:#e2eeea;margin:12px}.reveal-copy .themes{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:30px}.theme{border-top:1px solid rgba(217,189,125,.45);padding-top:12px}.theme b{display:block;color:var(--gold);font:20px var(--serif)}.theme small{display:block;color:#a9c2c2;font-size:9px;line-height:1.5;margin-top:5px}.reveal-scene.open{background:radial-gradient(ellipse at 50% 100%,rgba(17,57,78,.25),transparent 60%),#030d18;border-color:rgba(158,184,187,.15)}.reveal-scene.open:before,.reveal-scene.open:after{opacity:.1}.reveal-scene.open .reveal-copy{display:block}.reveal-scene.open .reveal-initial{display:none}
+.quiz-wrap{max-width:820px;margin:auto}.quiz-progress{height:3px;background:#ffffff25;margin:0 0 22px}.quiz-progress div{height:100%;width:0;background:var(--gold);transition:width .3s}.quiz-question{display:none;background:rgba(241,248,244,.97);color:var(--ink);padding:clamp(23px,4vw,42px);box-shadow:var(--shadow)}.quiz-question.active{display:block;animation:arrive .35s ease}.quiz-question h3{font:500 clamp(28px,4vw,39px)/1.1 var(--serif);margin:12px 0 25px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quiz-option{padding:15px 17px;min-height:70px;border:1px solid #c5d6d1;background:white;color:#173746;text-align:left;display:flex;gap:12px;align-items:center;cursor:pointer;transition:.2s}.quiz-option:hover{border-color:#a58a55;background:#f8f6ed}.quiz-option .letter{font:italic 24px var(--serif);color:#9a7844}.quiz-option.selected{background:#e4eee8;border-color:#a58a55}.quiz-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.quiz-nav span{font-size:10px;letter-spacing:.12em;color:#a9c4c5}.quiz-result{display:none;background:#f1f7f2;color:var(--ink);padding:clamp(24px,5vw,50px);box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}.quiz-result.show{display:block;animation:arrive .5s ease}.quiz-result .arch{font:italic clamp(48px,8vw,80px)/.9 var(--serif);color:#174b61;margin:17px 0}.quiz-result .character{font:italic 21px var(--serif);color:#997741}.quiz-result .result-copy{max-width:620px;margin:20px auto;color:#45616a;font-size:13px;line-height:1.9}.result-traits{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px}.result-traits span{border:1px solid #b6c9c4;padding:6px 12px;border-radius:99px;font-size:10px;color:#345765}
+.final-panel{max-width:900px;margin:auto;text-align:center;padding:clamp(30px,6vw,70px) 20px}.final-panel h2{font:500 clamp(42px,7vw,78px)/.95 var(--serif);margin:20px 0}.final-panel .question{font:italic clamp(23px,3vw,31px)/1.4 var(--serif);color:var(--gold);margin:24px auto;max-width:690px}.final-panel p{max-width:680px;margin:12px auto;color:#b9d0d1;font-size:14px;line-height:1.9}.final-panel .final-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}.ending{display:none;position:fixed;inset:0;z-index:30;background:#020a13;align-items:center;justify-content:center;text-align:center;padding:30px;animation:fadein 2s ease}.ending.show{display:flex}@keyframes fadein{from{opacity:0}to{opacity:1}}.ending p{font:italic 34px var(--serif);color:#d8e7e1;max-width:560px}.ending button{margin-top:20px}
+.bottom-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:40px 0 0;padding-top:20px;border-top:1px solid rgba(213,236,231,.16)}.bottom-nav .left{font-size:10px;letter-spacing:.12em;color:#99b8bb;text-transform:uppercase}.footer{text-align:center;padding:23px 10px;color:#709299;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.footer strong{font-family:var(--serif);font-size:15px;font-weight:500;color:#b6d0cc;letter-spacing:.15em}.fade-overlay{position:fixed;inset:0;background:#020b14;z-index:25;pointer-events:none;opacity:0;transition:opacity .45s}.fade-overlay.on{opacity:.85}
+body.reflection{background:#06121d}body.reflection .ambient{background:radial-gradient(ellipse at 50% 100%,rgba(24,71,91,.16),transparent 55%),#06121d}body.reflection .topbar{background:rgba(3,12,20,.8)}body.reflection .stage-dot{background:#091725}body.freedom{background:#dcece9;color:#143546}body.freedom .ambient{background:radial-gradient(ellipse at 50% 10%,rgba(255,255,255,.9),transparent 55%),linear-gradient(135deg,#dcece9,#bcd9d6)}body.freedom .topbar{background:rgba(230,243,238,.78);border-color:#183e4b20}body.freedom .brandname{color:#173948}body.freedom .brandname small{color:#55747a}body.freedom .sound-btn,body.freedom .menu-btn{color:#183d4a;border-color:#183e4b50}body.freedom .stage-dot{background:#dcece9;color:#305561;border-color:#7a9b9d}body.freedom .stage-dot.active{background:#a8894d;color:white}body.freedom .progress-label{color:#45636a}body.freedom .progress-track{background:#315b6525}body.freedom main{color:#173d4a}body.freedom .final-panel p{color:#47666d}body.freedom .final-panel .question{color:#977a48}body.freedom .footer{color:#52757b}
+@media(max-width:900px){main{padding-left:66px;padding-right:28px}.hero{grid-template-columns:1fr .8fr}.hero-art{min-height:400px}.theatre-ring{min-width:260px;min-height:260px}.stage-emblem{font-size:100px}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.topbar{height:62px;padding:0 16px}.brandname{font-size:13px}.progress-wrap{min-width:90px;gap:7px}.progress-label{display:none}.sound-btn{padding:7px 9px;font-size:9px}.menu-btn{display:none}.stage-nav{left:10px;gap:12px}.stage-dot{width:19px;height:19px;font-size:7px}.stage-dot:after{display:none}main{padding:0 17px 35px 42px}.act{min-height:calc(100vh - 62px);padding:46px 0 48px}.hero{min-height:calc(100vh - 62px);display:flex;flex-direction:column;align-items:stretch;justify-content:center;padding-top:42px;gap:0}.hero h1{font-size:clamp(57px,15vw,88px);margin:21px 0}.hero-copy{padding-top:10px}.hero-art{min-height:260px;margin-top:5px}.theatre-ring{width:250px;height:250px;min-width:0;min-height:0}.stage-emblem{font-size:75px}.hero-caption{display:none}.hero-intro{font-size:13px}.intro-strip{grid-template-columns:1fr 1fr}.intro-strip div:last-child{grid-column:1/-1}.two-col,.role-grid{grid-template-columns:1fr}.role-card{min-height:285px}.feature-grid{grid-template-columns:1fr 1fr}.act-head{margin-bottom:30px}.act-head h2{font-size:45px}.scenario-card{padding:21px}.choice{padding:12px}.reveal-scene{padding:28px 17px;min-height:500px}.reveal-copy .themes{grid-template-columns:1fr 1fr}.theme:last-child{grid-column:1/-1}.quiz-options{grid-template-columns:1fr}.quiz-question{padding:23px}.quiz-option{min-height:58px}.bottom-nav{margin-top:28px}.btn{padding:12px 14px;font-size:9px}.paper{padding:27px 22px}.ending p{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<header class="site-header">
- <div class="nav-wrap">
-  <a class="brand" href="#top" aria-label="Furina: Behind the Curtain home">
-   <span class="brand-mark">F</span><span><span class="brand-name">Furina: Behind the Curtain</span><span class="brand-sub">A Vibe Coding Gallery Project</span></span>
-  </a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Toggle navigation">MENU</button>
-  <nav class="nav-links" id="navLinks">
-   <a href="#overview">Project</a><a href="#fontaine">Fontaine</a><a href="#furina">Furina</a><a href="#theme">Themes</a><a href="#acts">Five Acts</a><a href="#features">Features</a><a class="nav-cta" href="#experience">The Experience</a>
-  </nav>
+<div class="grain"></div><div class="ambient"></div><div class="waterline"></div><div class="fade-overlay" id="fade"></div>
+<div class="shell">
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Furina Behind the Curtain home" id="brandHome"><span class="brandmark">F</span><span class="brandname">FURINA <small>BEHIND THE CURTAIN</small></span></a>
+ <div class="topright">
+  <div class="progress-wrap"><span class="progress-label" id="progressLabel">THE JOURNEY · 0%</span><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+  <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">♪ Sound off</button>
  </div>
 </header>
-<main id="top">
-<section class="hero">
- <div class="hero-inner">
-  <div>
-   <div class="eyebrow">Vibe Coding Gallery · Midterm Project</div>
-   <h1>FURINA:<em>BEHIND THE<br>CURTAIN</em></h1>
-   <div class="hero-tag">Every Performance Has a Secret.</div>
-   <p class="hero-copy">A project introduction to an interactive fantasy storytelling experience inspired by Fontaine and Furina from <em>Genshin Impact</em>. Step beyond the spectacle and explore the story's questions of identity, responsibility, loneliness, sacrifice and freedom.</p>
-   <div class="hero-actions">
-    <a class="btn btn-primary" href="#overview">Discover the Project <span>↓</span></a>
-    <a class="btn btn-outline" href="#acts">Explore the Five Acts</a>
+<nav class="stage-nav" aria-label="Story acts">
+ <button class="stage-dot active" data-act="0" data-name="The Stage" aria-label="Act I — The Stage">I</button>
+ <button class="stage-dot" data-act="1" data-name="The Role" aria-label="Act II — The Role">II</button>
+ <button class="stage-dot" data-act="2" data-name="The Trial" aria-label="Act III — The Trial">III</button>
+ <button class="stage-dot" data-act="3" data-name="Behind the Mask" aria-label="Act IV — Behind the Mask">IV</button>
+ <button class="stage-dot" data-act="4" data-name="Who Are You?" aria-label="Act V — Who Are You?">V</button>
+</nav>
+<main>
+<section class="act active" id="act0" aria-labelledby="mainTitle">
+ <div class="hero">
+  <div class="hero-copy">
+   <div class="eyebrow">A VIBE CODING GALLERY EXPERIENCE · FONTAINE</div>
+   <h1 id="mainTitle">FURINA:<span>BEHIND THE<br>CURTAIN</span></h1>
+   <p class="hero-tagline">Every performance has a secret.</p>
+   <p class="hero-intro">Welcome to Fontaine. A nation where justice is performed, stories are judged, and every movement may become part of the spectacle. Behind every performance lies a story. Behind every smile may be a secret. And behind every mask may be someone waiting to be understood.</p>
+   <div class="hero-actions"><button class="btn" data-next>Enter the stage <span>→</span></button><button class="btn ghost" id="aboutBtn">Discover the experience</button></div>
+   <div class="intro-strip">
+    <div><b>05 Acts</b><span>One unfolding story</span></div><div><b>03 Choices</b><span>Three difficult trials</span></div><div><b>06 Questions</b><span>One reflection of you</span></div>
    </div>
   </div>
-  <div class="hero-art" aria-label="Theatre-inspired illustration made with CSS">
-   <div class="hero-orbit"></div><div class="stage-arch"><div class="stage-inner"><div class="stage-moon"></div><div class="stage-water"></div><div class="stage-caption">The curtain is waiting<small>Fontaine · The Stage</small></div></div></div>
-   <div class="hero-note">A story about the person behind the performance</div>
+  <div class="hero-art" aria-hidden="true">
+   <div class="theatre-ring"><div class="stage-arch"><div class="stage-curtain"></div><div class="stage-light"></div></div><div class="stage-emblem">F</div><span class="orbit o1">✧</span><span class="orbit o2">✦</span><span class="orbit o3">◇</span><span class="orbit o4">✧</span></div>
+   <div class="hero-caption">The curtain is about to rise</div>
   </div>
  </div>
- <div class="hero-foot"><span>Genshin Impact · Fontaine · Furina de Fontaine</span><span>Project Overview · 01 / 05</span></div>
+ <div class="act-head" id="experienceIntro"><div class="eyebrow">BEFORE THE PERFORMANCE</div><h2 class="serif">An experience, not a biography.</h2><div class="rule"></div><p>Inspired by Genshin Impact, Fontaine and Furina de Fontaine, this journey turns a fantasy story into an exploration of public identity, private emotions, responsibility, sacrifice and freedom.</p></div>
+ <div class="feature-grid">
+  <article class="feature-card"><div class="num">01</div><h3 class="serif">The World</h3><p>Discover Fontaine's theatre, opera, justice, technology and water.</p></article>
+  <article class="feature-card"><div class="num">02</div><h3 class="serif">The Person</h3><p>Look beyond Furina's public image and meet the person behind it.</p></article>
+  <article class="feature-card"><div class="num">03</div><h3 class="serif">The Choice</h3><p>Face dilemmas about truth, responsibility and personal freedom.</p></article>
+ </div>
+ <div class="bottom-nav"><span class="left">Act I · The Stage</span><button class="btn" data-next>Begin the story →</button></div>
 </section>
 
-<section class="overview" id="overview">
- <div class="container overview-grid">
-  <div class="reveal">
-   <div class="section-kicker">01 · Project Overview</div>
-   <h2 class="section-title">More than a character introduction.</h2>
-   <p class="section-lead">The project is designed to transform a character's story into an experience visitors can explore, question and reflect on.</p>
-   <div class="overview-copy">
-    <p>Rather than creating a conventional fan website that simply presents the game's story, characters and background information, <strong>Furina: Behind the Curtain</strong> reinterprets Furina's journey through theatrical storytelling, character exploration, decision-making scenarios, a reveal sequence and a personality quiz.</p>
-    <p>Visitors begin in a glamorous world of performance and public attention. As they move through the experience, the atmosphere shifts toward a more personal and emotional space — revealing the contrast between the identity shown to the world and the person hidden behind it.</p>
+<section class="act" id="act1" aria-labelledby="act2title">
+ <header class="act-head"><div class="eyebrow">ACT II · THE ROLE</div><h2 id="act2title">Choose the face of Furina.</h2><div class="rule"></div><p>Furina's public identity is deeply connected to theatre, performance and society's expectations. But a public image can never tell the whole story. Choose each card to discover another side of her.</p></header>
+ <div class="two-col" style="margin-bottom:25px">
+  <div class="paper"><div class="eyebrow" style="color:#9a7b42">THE SETTING</div><h3>Welcome to Fontaine.</h3><p>One of Teyvat's nations, Fontaine is shaped by French-inspired culture, theatre and opera, justice and legal institutions, technology and innovation, water and underwater exploration, and political and social conflicts. Its dramatic public world makes it a fitting stage for a story about performance and hidden identity.</p></div>
+  <div class="paper"><div class="eyebrow" style="color:#9a7b42">THE CENTRAL QUESTION</div><h3>Who are we behind the mask?</h3><p>Someone may appear confident in public while feeling uncertain privately. Someone may be expected to act responsibly even when exhausted. Furina's story asks what happens when a role becomes so important that the person inside it is no longer seen.</p></div>
+ </div>
+ <div class="role-grid">
+  <button class="role-card performer" type="button" data-role="performer" aria-expanded="false">
+   <span class="type">CARD A · THE PUBLIC IMAGE</span><h3>The Performer</h3><span class="subtitle">Confidence. Charisma. The spotlight.</span>
+   <div class="traits"><span>Confidence</span><span>Fame</span><span>Public attention</span><span>Theatrical expression</span></div>
+   <span class="smallcaps" style="display:block;margin-top:32px;color:var(--gold)">Reveal this identity +</span>
+   <div class="role-reveal" id="performerReveal">The audience sees confidence.<br>The audience hears every word.<br>The audience applauds the performance.<br>The stage belongs to her.</div>
+  </button>
+  <button class="role-card person" type="button" data-role="person" aria-expanded="false">
+   <span class="type">CARD B · THE PRIVATE REALITY</span><h3>The Person</h3><span class="subtitle">Vulnerability. Fear. A hidden self.</span>
+   <div class="traits"><span>Loneliness</span><span>Emotional exhaustion</span><span>Fear</span><span>The desire to live freely</span></div>
+   <span class="smallcaps" style="display:block;margin-top:32px;color:var(--gold)">Reveal this identity +</span>
+   <div class="role-reveal" id="personReveal">But the stage cannot reveal everything.<br>Behind the performance lies a person who may be afraid, uncertain, and tired of pretending.</div>
+  </button>
+ </div>
+ <p class="hint">SELECT BOTH CARDS · THE TWO SIDES BELONG TO THE SAME STORY</p>
+ <div class="bottom-nav"><button class="btn ghost" data-prev>← Previous act</button><span class="left">Act II · The Role</span><button class="btn" data-next>Face the trial →</button></div>
+</section>
+
+<section class="act" id="act2" aria-labelledby="act3title">
+ <header class="act-head"><div class="eyebrow">ACT III · THE TRIAL</div><h2 id="act3title">Every choice has a cost.</h2><div class="rule"></div><p>These are original interpretations inspired by the themes of Furina's story, not reproductions of the original game's events. Consider each situation, choose your response and read what follows.</p></header>
+ <div class="scenario-shell">
+  <div class="scenario-top"><span class="scenario-count" id="scenarioCount">SCENARIO 01 · THE PUBLIC PERFORMANCE</span><div class="scenario-track"><span class="active"></span><span></span><span></span></div></div>
+  <div class="scenario-card" id="scenarioCard">
+   <div class="eyebrow">A SITUATION IN FONTAINE</div><h3 id="scenarioTitle">The Public Performance</h3><p class="situation" id="scenarioSituation">You are responsible for reassuring an entire nation. People expect you to appear confident, powerful, and capable of solving every problem. However, you are uncertain about the future and are afraid of what may happen. What would you do?</p>
+   <div class="choices" id="scenarioChoices"></div>
+   <div class="outcome" id="scenarioOutcome" aria-live="polite"><h4 id="outcomeTitle"></h4><p id="outcomeText"></p><p class="reflect" id="outcomeReflection"></p><div style="margin-top:17px;display:flex;justify-content:flex-end"><button class="btn dark" id="scenarioNext">Continue →</button></div></div>
+  </div>
+ </div>
+ <div class="bottom-nav"><button class="btn ghost" data-prev>← Previous act</button><span class="left">Act III · The Trial</span><button class="btn ghost" id="scenarioRestart">Restart scenarios ↻</button></div>
+</section>
+
+<section class="act" id="act3" aria-labelledby="act4title">
+ <header class="act-head"><div class="eyebrow">ACT IV · BEHIND THE MASK</div><h2 id="act4title">The truth beneath the performance.</h2><div class="rule"></div><p>The public image begins to fade. What remains is not a performance, but a person whose story asks to be understood.</p></header>
+ <div class="reveal-scene" id="revealScene">
+  <div class="reveal-initial">
+   <div class="eyebrow">THE LAST MOMENT ON STAGE</div>
+   <h3>What if the person everyone admired was never allowed to be herself?</h3>
+   <p>For a long time, the world watched. The world applauded. But what happens when the curtain finally falls?</p>
+   <button class="btn" id="revealBtn" style="margin-top:20px">Reveal what lies behind the curtain <span>✧</span></button>
+  </div>
+  <div class="reveal-copy" aria-live="polite">
+   <p>What if every smile was part of a performance?</p>
+   <p>What if the greatest sacrifice was one that nobody could truly understand?</p>
+   <p>For centuries, the performance continued.</p>
+   <p>The world watched. The world applauded.</p>
+   <p>But the person behind the mask remained alone.</p>
+   <p>Eventually, the curtain fell.</p>
+   <p><strong>And for the first time, she no longer had to perform.</strong></p>
+   <div class="themes">
+    <div class="theme"><b>Identity</b><small>The difference between who we are and who we are expected to become.</small></div>
+    <div class="theme"><b>Loneliness</b><small>Being surrounded by people does not mean being understood.</small></div>
+    <div class="theme"><b>Sacrifice</b><small>The personal cost of fulfilling a responsibility.</small></div>
+    <div class="theme"><b>Freedom</b><small>The ability to make choices about our own lives.</small></div>
+    <div class="theme"><b>Self-discovery</b><small>Finding who we are when our roles no longer define us.</small></div>
    </div>
-   <div class="project-facts">
-    <div class="fact-row"><span>Project format</span><strong>Interactive fantasy storytelling website</strong></div>
-    <div class="fact-row"><span>Fantasy setting</span><strong>Genshin Impact · Fontaine</strong></div>
-    <div class="fact-row"><span>Featured character</span><strong>Furina de Fontaine</strong></div>
-    <div class="fact-row"><span>Development</span><strong>AI-assisted Vibe Coding</strong></div>
-    <div class="fact-row"><span>Central theme</span><strong>Public identity and personal identity</strong></div>
-   </div>
+   <p style="font-size:12px;color:#a9c2c2;margin-top:28px">The audience has left. The stage is quiet. What remains is the person.</p>
   </div>
-  <aside class="pullquote reveal"><div><p>“The world may see the character you play. But who are you when the curtain falls?”</p></div><small>The central question of the project</small></aside>
  </div>
+ <div class="bottom-nav"><button class="btn ghost" data-prev>← Previous act</button><span class="left">Act IV · Behind the Mask</span><button class="btn" data-next id="toQuiz" disabled>Discover your role →</button></div>
 </section>
 
-<section class="world" id="fontaine">
- <div class="container reveal">
-  <div class="section-kicker">02 · The Fantasy Setting</div>
-  <h2 class="section-title">Why Fontaine?</h2>
-  <p class="section-lead">Fontaine's theatrical and judicial identity offers a natural setting for a story about performance, public judgement and the truth behind appearances.</p>
-  <div class="world-grid">
-   <article class="world-card"><div class="world-icon">✦</div><h3>Theatre & Opera</h3><p>Performance, spectacle and an audience create the visual and narrative language of the project.</p></article>
-   <article class="world-card"><div class="world-icon">⚖</div><h3>Justice & Institutions</h3><p>Public judgement and legal institutions connect the setting to questions of truth, responsibility and expectation.</p></article>
-   <article class="world-card"><div class="world-icon">◇</div><h3>French-inspired Culture</h3><p>Elegant architecture and cultural references shape the project's theatrical visual identity.</p></article>
-   <article class="world-card"><div class="world-icon">≈</div><h3>Water & Exploration</h3><p>Water imagery and underwater exploration offer a distinctive atmosphere for the fantasy setting.</p></article>
-   <article class="world-card"><div class="world-icon">⌁</div><h3>Technology & Innovation</h3><p>Fontaine's technological character adds another layer to its identity as a fantasy nation.</p></article>
-   <article class="world-card"><div class="world-icon">✧</div><h3>Social Conflict</h3><p>Dramatic and political tensions make Fontaine a compelling backdrop for stories about people and society.</p></article>
+<section class="act" id="act4" aria-labelledby="act5title">
+ <header class="act-head"><div class="eyebrow">ACT V · WHO ARE YOU?</div><h2 id="act5title">What role would you play in Fontaine?</h2><div class="rule"></div><p>Six questions. Four character archetypes. This quiz is designed for entertainment and reflection, not as a psychological assessment. Choose the answer that feels most like you.</p></header>
+ <div class="quiz-wrap">
+  <div class="quiz-progress"><div id="quizProgress"></div></div>
+  <div id="quizQuestions"></div>
+  <div class="quiz-nav" id="quizNav"><span id="quizStep">QUESTION 1 OF 6</span><div style="display:flex;gap:8px"><button class="btn ghost" id="quizBack" disabled>← Back</button><button class="btn" id="quizNext" disabled>Next →</button></div></div>
+  <div class="quiz-result" id="quizResult" aria-live="polite">
+   <div class="eyebrow" style="color:#997b47">YOUR FONTAINE ARCHETYPE</div>
+   <div class="arch" id="resultArch"></div><div class="character" id="resultCharacter"></div>
+   <div class="result-copy" id="resultCopy"></div><div class="result-traits" id="resultTraits"></div>
+   <p class="serif" style="font:italic 23px var(--serif);color:#987947" id="resultMessage"></p>
+   <button class="btn dark" id="quizRetake" style="margin-top:15px">Take the quiz again ↻</button>
   </div>
  </div>
+ <div class="bottom-nav"><button class="btn ghost" data-prev>← Previous act</button><span class="left">Act V · Who Are You?</span><button class="btn" id="toFinal" disabled>Final reflection →</button></div>
 </section>
 
-<section class="character" id="furina">
- <div class="container">
-  <div class="reveal">
-   <div class="section-kicker">03 · The Featured Character</div>
-   <h2 class="section-title">Two sides of Furina.</h2>
-   <p class="section-lead">The character is introduced not through a conventional biography, but through the tension between her public image and her hidden emotional reality.</p>
-  </div>
-  <div class="dual-cards reveal">
-   <article class="identity-card" data-mark="I">
-    <div class="identity-top">The public identity</div><h3>The Performer</h3>
-    <p>Confident, charismatic and theatrical. She appears comfortable at the centre of attention, where every gesture becomes part of the performance.</p>
-    <div class="identity-tags"><span>Confidence</span><span>Charisma</span><span>Fame</span><span>Public attention</span></div>
-   </article>
-   <article class="identity-card private" data-mark="II">
-    <div class="identity-top">The private reality</div><h3>The Person</h3>
-    <p>Behind the public image is a more complicated emotional reality: vulnerability, fear, loneliness, exhaustion and the desire to live freely.</p>
-    <div class="identity-tags"><span>Vulnerability</span><span>Loneliness</span><span>Fear</span><span>Freedom</span></div>
-   </article>
-  </div>
-  <div class="identity-toggle reveal" role="group" aria-label="Explore the two sides of Furina">
-   <button type="button" class="identity-tab" data-side="public" aria-pressed="true">The audience sees</button>
-   <button type="button" class="identity-tab" data-side="private" aria-pressed="false">Behind the performance</button>
-  </div>
-  <div class="identity-detail reveal" id="identityDetail" aria-live="polite">The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.</div>
+<section class="act" id="act5" aria-labelledby="finalTitle">
+ <div class="final-panel">
+  <div class="eyebrow">THE END OF THE PERFORMANCE</div>
+  <h2 id="finalTitle">THE SHOW IS OVER.<br><span class="gold">WHAT COMES NEXT?</span></h2>
+  <div class="rule"></div>
+  <p>Sometimes the hardest role to play is yourself.</p>
+  <p>The world may expect you to become someone. Your responsibilities may demand something from you. You may spend years performing the role that others have written.</p>
+  <p>But eventually, the curtain falls.</p>
+  <div class="question">Who are you, when nobody is watching?</div>
+  <p>We hope you leave this theatre not simply knowing more about Furina, but thinking about the roles you play in your own life — and the person you are when the performance ends.</p>
+  <div class="final-actions"><button class="btn" id="returnStage">Return to the stage ↻</button><button class="btn ghost" id="leaveTheatre">Leave the theatre</button></div>
  </div>
+ <div class="bottom-nav"><button class="btn ghost" data-prev>← Back to your result</button><span class="left">The curtain falls</span><span></span></div>
 </section>
-
-<section class="themes" id="theme">
- <div class="container theme-layout">
-  <div class="reveal">
-   <div class="section-kicker">04 · The Main Theme</div>
-   <h2 class="section-title">Who are we behind the mask?</h2>
-   <p class="section-lead">The story uses Furina's experience to explore how people can be shaped by the roles they occupy and the expectations placed upon them.</p>
-   <p class="section-lead">A person may appear confident in public while feeling uncertain in private. Responsibility can give life meaning, but it can also become a burden when personal freedom disappears.</p>
-  </div>
-  <div class="theme-questions reveal">
-   <div class="theme-question"><b>01</b><span>Is the person we show to others the same as the person we truly are?</span></div>
-   <div class="theme-question"><b>02</b><span>What happens when society expects us to become someone we are not?</span></div>
-   <div class="theme-question"><b>03</b><span>How much responsibility should someone carry for other people?</span></div>
-   <div class="theme-question"><b>04</b><span>Can someone sacrifice their own identity for a greater purpose?</span></div>
-   <div class="theme-question"><b>05</b><span>Who are we when nobody is watching?</span></div>
-  </div>
- </div>
-</section>
-
-<section class="acts" id="acts">
- <div class="container">
-  <div class="reveal">
-   <div class="section-kicker">05 · The Visitor's Journey</div>
-   <h2 class="section-title">A story told in five acts.</h2>
-   <p class="section-lead">The experience gradually moves from a bright public spectacle toward a quieter, more reflective understanding of identity.</p>
-  </div>
-  <div class="act-list">
-   <article class="act-card reveal"><div class="act-num">I</div><h3>The Stage</h3><p>Enter Fontaine and discover its theatrical world of performance, justice and public attention.</p><small>Introduction · Atmosphere</small></article>
-   <article class="act-card reveal"><div class="act-num">II</div><h3>The Role</h3><p>Explore the contrast between Furina's public persona and the private person behind it.</p><small>Character cards · Identity</small></article>
-   <article class="act-card reveal"><div class="act-num">III</div><h3>The Trial</h3><p>Face difficult situations involving responsibility, expectations, honesty and freedom.</p><small>Three decision scenarios</small></article>
-   <article class="act-card reveal"><div class="act-num">IV</div><h3>Behind the Mask</h3><p>Uncover the meaning behind the performance as the visual atmosphere changes.</p><small>Reveal · Emotional centre</small></article>
-   <article class="act-card reveal"><div class="act-num">V</div><h3>Who Are You?</h3><p>Complete a personality quiz and reflect on the roles you play in your own life.</p><small>Six questions · Final reflection</small></article>
-  </div>
- </div>
-</section>
-
-<section class="scenarios" id="experience">
- <div class="container">
-  <div class="reveal">
-   <div class="section-kicker">06 · Decision-Making Scenarios</div>
-   <h2 class="section-title">Choices without easy answers.</h2>
-   <p class="section-lead">The three scenarios are original interpretations inspired by the themes of Furina's story. Each presents a situation, three possible choices, an outcome and a short reflection.</p>
-  </div>
-  <div class="scenario-grid">
-   <article class="scenario reveal"><div class="scenario-number">SCENARIO 01</div><h3>The Public Performance</h3><p>You are expected to reassure an entire nation, but privately you are uncertain and afraid of what may happen.</p><div class="dilemma">Maintain the performance, reveal the truth, or step away to deal with the problem privately?</div></article>
-   <article class="scenario reveal"><div class="scenario-number">SCENARIO 02</div><h3>The Lonely Stage</h3><p>People admire you and depend on you, but years of responsibility have left little room to live according to your own wishes.</p><div class="dilemma">Continue the responsibility, seek someone you trust, or choose your own life?</div></article>
-   <article class="scenario reveal"><div class="scenario-number">SCENARIO 03</div><h3>The Final Decision</h3><p>The performance is ending. The familiar public identity can be protected, or the truth can be revealed and a different life begun.</p><div class="dilemma">Protect the image, reveal everything, or start again?</div></article>
-  </div>
- </div>
-</section>
-
-<section class="visual-journey">
- <div class="container">
-  <div class="reveal">
-   <div class="section-kicker">07 · Visual Direction</div>
-   <h2 class="section-title">The atmosphere changes with the story.</h2>
-   <p class="section-lead">Colour, lighting and visual space are intended to mirror the journey from public performance to hidden truth and finally to freedom.</p>
-  </div>
-  <div class="visual-grid">
-   <article class="visual-card reveal"><div class="visual-index">01</div><h3>The Public Image</h3><p>Bright blue, white and pale gold. Elegant, luxurious, confident and theatrical.</p></article>
-   <article class="visual-card reveal"><div class="visual-index">02</div><h3>The Hidden Truth</h3><p>Dark blue, black, subtle water imagery, quiet space and dramatic shadows.</p></article>
-   <article class="visual-card reveal"><div class="visual-index">03</div><h3>The Possibility of Freedom</h3><p>Calmer colours, softer light and a more spacious, peaceful and reflective mood.</p></article>
-  </div>
- </div>
-</section>
-
-<section class="feature-band" id="features">
- <div class="container">
-  <div class="reveal">
-   <div class="section-kicker">08 · Website Features</div>
-   <h2 class="section-title">The experience is built around interaction.</h2>
-   <p class="section-lead">The proposal prioritises a small number of meaningful features that help visitors follow the story and take part in it.</p>
-  </div>
-  <div class="features">
-   <article class="feature reveal"><div class="n">01</div><h3>Interactive Story Navigation</h3><p>Move through the five acts with a clear sense of progress and direction.</p></article>
-   <article class="feature reveal"><div class="n">02</div><h3>Character Identity Cards</h3><p>Explore Furina's public identity and private emotional reality.</p></article>
-   <article class="feature reveal"><div class="n">03</div><h3>Decision Scenarios</h3><p>Choose between difficult responses and read their outcomes and reflections.</p></article>
-   <article class="feature reveal"><div class="n">04</div><h3>The Reveal Interaction</h3><p>Shift from a glamorous public image into a quieter space behind the curtain.</p></article>
-   <article class="feature reveal"><div class="n">05</div><h3>Personality Quiz</h3><p>Answer six questions and discover one of four character archetypes.</p></article>
-   <article class="feature reveal"><div class="n">06</div><h3>Final Reflection & Restart</h3><p>Connect the story's questions to personal identity, then replay the experience.</p></article>
-  </div>
-  <div class="quiz-note reveal">The personality quiz is designed for entertainment and reflection. It is not a psychological assessment.</div>
- </div>
-</section>
-
-<section class="development">
- <div class="container">
-  <div class="reveal">
-   <div class="section-kicker">09 · Development Approach</div>
-   <h2 class="section-title">Built in stages, tested as it grows.</h2>
-   <p class="section-lead">The Vibe Coding plan develops the foundation first, then adds narrative, interactions and visual polish. Functionality comes before decoration.</p>
-  </div>
-  <div class="dev-steps">
-   <article class="dev-step reveal"><span>01</span><h3>Website Foundation</h3><p>Homepage, navigation, responsive layout, typography and colour system.</p></article>
-   <article class="dev-step reveal"><span>02</span><h3>Narrative Development</h3><p>Build the five acts and ensure that the story flows logically.</p></article>
-   <article class="dev-step reveal"><span>03</span><h3>Interactive Features</h3><p>Character cards, scenarios, reveal, quiz, scoring and results.</p></article>
-   <article class="dev-step reveal"><span>04</span><h3>Visual Enhancement</h3><p>Transitions, water effects, particles, animation and optional sound.</p></article>
-   <article class="dev-step reveal"><span>05</span><h3>Testing</h3><p>Check buttons, outcomes, quiz scoring, navigation, readability and mobile layouts.</p></article>
-  </div>
-  <div class="priority-box reveal">
-   <div><h3>First: complete the essentials</h3><p>The proposal prioritises the homepage, story navigation, character introduction, decision scenarios, reveal interaction, quiz, results, restart and responsive design.</p></div>
-   <div><h3>Then: add optional depth</h3><p>Music, water effects, a Fontaine map, Easter eggs, extra characters, multiple endings and advanced animations are considered only after the core experience works.</p></div>
-  </div>
- </div>
-</section>
-
-<section class="final">
- <div class="container reveal">
-  <div class="section-kicker">The Final Creative Direction</div>
-  <h2>The show is over.<br>What comes next?</h2>
-  <p>Visitors enter Fontaine as an audience member, explore a public identity, make decisions under pressure, uncover hidden truths and consider their own character. The experience begins with the glamour of theatre, reveals the person behind the performance, and ends with a question about identity and freedom.</p>
-  <div class="final-question">“Who are you, when nobody is watching?”</div>
-  <div style="margin-top:34px"><a class="btn btn-primary" href="#top">Return to the beginning ↑</a></div>
- </div>
-</section>
-
-<div class="companion">
- <div class="companion-inner">
-  <div><h3>A separate interactive build</h3><p>The 3D Fontaine exploration prototype is a companion piece. This page is the project introduction and proposal showcase.</p></div>
-  <a class="btn btn-outline" style="color:#173b4a;border-color:#9d804e" href="./furina-3d/?v=20261208">Open the 3D prototype ↗</a>
- </div>
-</div>
 </main>
-<footer><div class="footer-inner"><span class="footer-title">Furina: Behind the Curtain</span><span>VIBE CODING GALLERY · MIDTERM PROJECT</span><span>Inspired by Genshin Impact · Fontaine · Furina de Fontaine</span></div></footer>
+<footer class="footer"><strong>FURINA: BEHIND THE CURTAIN</strong><br>Every performance has a secret · An interactive fantasy experience inspired by Genshin Impact</footer>
+</div>
+<div class="ending" id="ending"><div><div class="eyebrow">THE THEATRE IS QUIET</div><p>The world may see the character you play.<br>But who are you when the curtain falls?</p><button class="btn" id="endingReturn">Return to the stage</button></div></div>
 <script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-menuBtn.addEventListener('click',()=>{
- const open=navLinks.classList.toggle('open');
- menuBtn.setAttribute('aria-expanded',String(open));
-});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
- navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');
-}));
-const detail=document.getElementById('identityDetail');
-const tabText={
- public:'The audience sees confidence. The audience hears every word. The audience applauds the performance. The stage belongs to her.',
- private:'But the stage cannot reveal everything. Behind the performance is a person who may be afraid, uncertain and tired of pretending.'
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let currentAct=0,scenarioIndex=0,scenarioAnswered=false,quizIndex=0,quizAnswers=Array(6).fill(null),quizFinished=false,soundEnabled=false,ctx=null;
+const actNames=["The Stage","The Role","The Trial","Behind the Mask","Who Are You?","Final Reflection"];
+const scenarios=[
+ {title:"The Public Performance",situation:"You are responsible for reassuring an entire nation. People expect you to appear confident, powerful, and capable of solving every problem. However, you are uncertain about the future and are afraid of what may happen. What would you do?",choices:[
+  ["Maintain the Performance","Continue appearing confident and reassuring the public.","The public remains calm, and confidence in your leadership is preserved. However, you must continue carrying your fears alone.","Sometimes maintaining stability requires hiding uncertainty. But how long can someone continue doing so?"],
+  ["Reveal the Truth","Tell the public that you are uncertain and afraid.","Some people may lose confidence in you, while others may appreciate your honesty. You no longer have to pretend that everything is under control.","Honesty may weaken the image of leadership, but it may also create a genuine connection."],
+  ["Withdraw","Avoid the public and try to solve the problem privately.","You gain time to deal with your emotions, but the expectations surrounding you remain.","Avoiding a difficult situation may provide temporary relief without resolving the underlying problem."]
+ ]},
+ {title:"The Lonely Stage",situation:"You have spent years fulfilling a responsibility. People know your name, admire you, and expect you to continue. However, you have gradually lost the ability to live according to your own wishes. What matters most to you now?",choices:[
+  ["Continue Your Responsibility","You believe that abandoning your role would disappoint everyone who depends on you.","You continue fulfilling your responsibilities, but your personal needs remain neglected.","Responsibility can provide meaning, but it can also become a burden when personal freedom disappears."],
+  ["Seek Someone You Can Trust","You decide to share your feelings with someone instead of continuing to face everything alone.","You may not immediately solve your problems, but you are no longer completely isolated.","Sometimes the greatest strength is allowing someone else to understand your struggles."],
+  ["Choose Your Own Life","You decide that you deserve the opportunity to discover who you are outside your responsibilities.","You begin exploring your own identity, but you must also confront uncertainty and the consequences of your decisions.","Freedom can be frightening when you have spent your entire life following a predetermined role."]
+ ]},
+ {title:"The Final Decision",situation:"Your performance is finally coming to an end. You can continue living according to the expectations of others, or you can reveal the truth and begin a completely different life. However, the consequences of your decision may affect both yourself and the people around you. What would you choose?",choices:[
+  ["Protect the Image","Maintain the role for as long as possible.","You preserve the identity that people recognise, but you may continue losing yourself.","A familiar identity can feel safer than an uncertain future."],
+  ["Reveal Everything","Allow people to see the truth, even if their perception of you changes.","You lose the protection of your public image, but you gain the possibility of living honestly.","Being understood may require accepting that not everyone will admire you."],
+  ["Start Again","Leave the role behind and begin building a new life.","Your future becomes uncertain, but your choices finally belong to you.","The end of one story may be the beginning of another."]
+ ]}
+];
+const quiz=[
+ {q:"When you are under pressure, what do you usually do?",a:["Pretend everything is under control.","Tell someone how I really feel.","Avoid the situation until I can think clearly.","Take responsibility even if I am struggling."]},
+ {q:"What is most important to you?",a:["Recognition and appreciation.","Freedom and independence.","Fairness and truth.","Protecting people I care about."]},
+ {q:"If everyone expects you to become someone you do not want to be, what would you do?",a:["Continue playing the role.","Reject their expectations.","Try to find a compromise.","Keep going until my responsibilities are fulfilled."]},
+ {q:"What would be the most difficult thing for you?",a:["Losing people's admiration.","Losing my freedom.","Being misunderstood.","Failing the people who depend on me."]},
+ {q:"If you could change one thing about your life, what would it be?",a:["I would like to be more appreciated.","I would like to have more control over my own life.","I would like to understand the truth about everything.","I would like to make life better for people around me."]},
+ {q:"When you finally have time for yourself, what would you prefer?",a:["Enjoy something that makes me feel special.","Explore something new without restrictions.","Reflect, learn, and understand the world.","Spend time with people I care about."]}
+];
+const archetypes={
+ Performer:{character:"Your character archetype: Furina",strength:"Charisma and adaptability.",challenge:"Being honest with yourself.",message:"You do not need to perform all the time. Sometimes it is enough to simply be yourself.",copy:"You are expressive, adaptable, and capable of presenting yourself confidently to others. You understand the importance of social expectations and may sometimes adjust your behaviour to maintain harmony or protect your image. Your greatest strength is your ability to adapt to different situations. However, you may sometimes hide your true feelings behind the personality you present to the world."},
+ Judge:{character:"Your character archetype: Neuvillette",strength:"Rationality and fairness.",challenge:"Accepting emotions as part of your own experience.",message:"Understanding the truth is important, but understanding yourself is equally important.",copy:"You value fairness, truth, rational thinking, and responsibility. You prefer understanding a situation before making a decision. You may be uncomfortable with emotional manipulation or unfair treatment. Your greatest strength is your ability to remain thoughtful and consider different perspectives. However, you may sometimes struggle to understand your own emotional needs."},
+ Protector:{character:"Your character archetype: Navia",strength:"Empathy and loyalty.",challenge:"Remembering that you also deserve care.",message:"You can support others without forgetting yourself.",copy:"You care deeply about people and are willing to support others when they are struggling. You value relationships, loyalty, and emotional connection. Your greatest strength is your willingness to stand beside others even during difficult times. However, you may sometimes put other people's needs before your own."},
+ Independent:{character:"Your character archetype: Clorinde",strength:"Independence and determination.",challenge:"Allowing others to stand beside you.",message:"Freedom does not mean facing everything alone.",copy:"You value freedom, self-determination, and personal independence. You prefer making your own decisions rather than allowing others to define your future. Your greatest strength is your ability to remain independent and take responsibility for your own choices. However, you may sometimes distance yourself from others or find it difficult to ask for help."}
 };
-document.querySelectorAll('.identity-tab').forEach(btn=>{
- btn.addEventListener('click',()=>{
-  document.querySelectorAll('.identity-tab').forEach(b=>b.setAttribute('aria-pressed','false'));
-  btn.setAttribute('aria-pressed','true');
-  detail.textContent=tabText[btn.dataset.side];
+const answerTypes=["Performer","Independent","Judge","Protector"];
+function setAct(n,force=false){
+ if(n<0||n>5)return;
+ if(n===4&&!force&&currentAct<4)return;
+ currentAct=n;
+ $$(".act").forEach((el,i)=>{el.classList.toggle("active",i===n);el.setAttribute("aria-hidden",i!==n)});
+ $$(".stage-dot").forEach((el,i)=>{el.classList.toggle("active",i===n);el.classList.toggle("done",i<n)});
+ const pct=n===0?0:n===5?100:Math.round(n/5*100);
+ $("#progressFill").style.width=pct+"%";$("#progressLabel").textContent="THE JOURNEY · "+pct+"%";
+ document.body.classList.toggle("reflection",n===3);
+ document.body.classList.toggle("freedom",n===5);
+ window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+$$("[data-next]").forEach(b=>b.addEventListener("click",()=>setAct(currentAct+1)));
+$$("[data-prev]").forEach(b=>b.addEventListener("click",()=>setAct(currentAct-1)));
+$$(".stage-dot").forEach(b=>b.addEventListener("click",()=>{const n=Number(b.dataset.act);if(n<=currentAct||n===currentAct+1)setAct(n);}));
+$("#brandHome").addEventListener("click",e=>{e.preventDefault();resetExperience()});
+$("#aboutBtn").addEventListener("click",()=>$("#experienceIntro").scrollIntoView({behavior:"smooth",block:"center"}));
+function renderScenario(){
+ const s=scenarios[scenarioIndex];scenarioAnswered=false;
+ $("#scenarioCount").textContent="SCENARIO 0"+(scenarioIndex+1)+" · "+s.title.toUpperCase();
+ $$(".scenario-track span").forEach((x,i)=>x.classList.toggle("active",i<=scenarioIndex));
+ $("#scenarioTitle").textContent=s.title;$("#scenarioSituation").textContent=s.situation;
+ $("#scenarioOutcome").classList.remove("show");
+ $("#scenarioChoices").innerHTML="";
+ s.choices.forEach((c,i)=>{
+  const button=document.createElement("button");button.className="choice";button.type="button";
+  button.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span><b></b><small></small></span>';
+  button.querySelector("b").textContent=c[0];button.querySelector("small").textContent=c[1];
+  button.addEventListener("click",()=>chooseScenario(i));$("#scenarioChoices").appendChild(button);
  });
+ $("#scenarioNext").textContent=scenarioIndex===2?"Continue to the reveal →":"Next scenario →";
+}
+function chooseScenario(i){
+ if(scenarioAnswered)return;scenarioAnswered=true;
+ const c=scenarios[scenarioIndex].choices[i];
+ $$("#scenarioChoices .choice").forEach((b,j)=>{b.disabled=true;if(j===i)b.style.borderColor="#9b804e";else b.style.opacity=".55"});
+ $("#outcomeTitle").textContent=c[0];$("#outcomeText").textContent=c[2];$("#outcomeReflection").textContent=c[3];$("#scenarioOutcome").classList.add("show");
+}
+$("#scenarioNext").addEventListener("click",()=>{if(!scenarioAnswered)return;if(scenarioIndex<2){scenarioIndex++;renderScenario()}else{setAct(3)}});
+$("#scenarioRestart").addEventListener("click",()=>{scenarioIndex=0;renderScenario()});
+renderScenario();
+$$("[data-role]").forEach(card=>card.addEventListener("click",()=>{
+ const name=card.dataset.role,box=$("#"+name+"Reveal"),open=!box.classList.contains("show");
+ box.classList.toggle("show",open);card.classList.toggle("selected",open);card.setAttribute("aria-expanded",String(open));
+ card.querySelector(".smallcaps").textContent=open?"Close this identity −":"Reveal this identity +";
+}));
+$("#revealBtn").addEventListener("click",()=>{
+ $("#revealScene").classList.add("open");$("#revealBtn").textContent="The curtain has fallen";
+ $("#revealBtn").disabled=true;$("#toQuiz").disabled=false;
+ document.body.classList.add("reflection");
 });
-const revealObserver=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}
+function renderQuiz(){
+ $("#quizQuestions").innerHTML="";
+ quiz.forEach((item,qi)=>{
+  const section=document.createElement("section");section.className="quiz-question"+(qi===quizIndex?" active":"");section.id="quizq"+qi;
+  section.innerHTML='<div class="eyebrow" style="color:#987a47">QUESTION '+(qi+1)+' OF 6</div><h3></h3><div class="quiz-options"></div>';
+  section.querySelector("h3").textContent=item.q;
+  item.a.forEach((answer,ai)=>{
+   const b=document.createElement("button");b.type="button";b.className="quiz-option"+(quizAnswers[qi]===ai?" selected":"");b.innerHTML='<span class="letter">'+String.fromCharCode(65+ai)+'</span><span></span>';b.querySelector("span:last-child").textContent=answer;
+   b.addEventListener("click",()=>{quizAnswers[qi]=ai;renderQuiz()});section.querySelector(".quiz-options").appendChild(b);
+  });
+  $("#quizQuestions").appendChild(section);
  });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+ $("#quizProgress").style.width=(quizAnswers.filter(x=>x!==null).length/6*100)+"%";
+ $("#quizStep").textContent="QUESTION "+(quizIndex+1)+" OF 6";
+ $("#quizBack").disabled=quizIndex===0;
+ $("#quizNext").disabled=quizAnswers[quizIndex]===null;
+ $("#quizNext").textContent=quizIndex===5?"See my result →":"Next →";
+ $("#quizQuestions").style.display="block";$("#quizNav").style.display="flex";$("#quizResult").classList.remove("show");$("#toFinal").disabled=true;
+}
+function calculateResult(){
+ const scores={Performer:0,Independent:0,Judge:0,Protector:0};
+ quizAnswers.forEach(a=>{if(a!==null)scores[answerTypes[a]]++});
+ let winner="Performer";for(const k of ["Performer","Independent","Judge","Protector"]){if(scores[k]>scores[winner])winner=k}
+ const result=archetypes[winner];
+ $("#resultArch").textContent=winner==="Independent"?"The Independent":"The "+winner;
+ $("#resultCharacter").textContent=result.character;
+ $("#resultCopy").textContent=result.copy;
+ $("#resultTraits").innerHTML="";
+ [["Strength",result.strength],["Challenge",result.challenge]].forEach(pair=>{const span=document.createElement("span");span.textContent=pair[0]+": "+pair[1];$("#resultTraits").appendChild(span)});
+ $("#resultMessage").textContent="“"+result.message+"”";
+ $("#quizQuestions").style.display="none";$("#quizNav").style.display="none";$("#quizResult").classList.add("show");$("#toFinal").disabled=false;quizFinished=true;
+}
+$("#quizBack").addEventListener("click",()=>{if(quizIndex>0){quizIndex--;renderQuiz()}});
+$("#quizNext").addEventListener("click",()=>{if(quizAnswers[quizIndex]===null)return;if(quizIndex<5){quizIndex++;renderQuiz()}else calculateResult()});
+$("#quizRetake").addEventListener("click",()=>{quizAnswers=Array(6).fill(null);quizIndex=0;quizFinished=false;renderQuiz()});
+$("#toFinal").addEventListener("click",()=>{if(quizFinished)setAct(5,true)});
+renderQuiz();
+$("#returnStage").addEventListener("click",resetExperience);
+function resetExperience(){
+ currentAct=0;scenarioIndex=0;scenarioAnswered=false;quizIndex=0;quizAnswers=Array(6).fill(null);quizFinished=false;
+ $("#revealScene").classList.remove("open");$("#revealBtn").disabled=false;$("#revealBtn").textContent="Reveal what lies behind the curtain ✧";$("#toQuiz").disabled=true;
+ $$(".role-reveal").forEach(x=>x.classList.remove("show"));$$("[data-role]").forEach(x=>{x.classList.remove("selected");x.setAttribute("aria-expanded","false");x.querySelector(".smallcaps").textContent="Reveal this identity +"});
+ renderScenario();renderQuiz();$("#ending").classList.remove("show");setAct(0,true);
+}
+$("#leaveTheatre").addEventListener("click",()=>{$("#ending").classList.add("show");setTimeout(()=>window.scrollTo({top:0}),50)});
+$("#endingReturn").addEventListener("click",resetExperience);
+$("#soundBtn").addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;$("#soundBtn").textContent=soundEnabled?"♪ Sound on":"♪ Sound off";$("#soundBtn").setAttribute("aria-pressed",String(soundEnabled));
+ if(soundEnabled){try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=220;g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.018,ctx.currentTime+.3);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+1.1);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.2)}catch(e){soundEnabled=false;$("#soundBtn").textContent="♪ Sound unavailable";}}
+});
+setAct(0,true);
 </script>
 </body>
 </html>
